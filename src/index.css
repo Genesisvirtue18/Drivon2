@@ -1,0 +1,93 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: auto;
+  font-size: 14px;
+  background: #fcfbf9;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #fcfbf9;
+  color: #111;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.92rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, a, input, select, textarea { 
+  border-radius: 0; 
+  font-family: inherit;
+}
+button, a { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+.section-kicker {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.nav-link {
+  position: relative;
+  padding: 12px 0;
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 7px;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 300ms ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.field-label {
+  display: block;
+  color: var(--field-label-color, rgb(17 17 17 / 55%));
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.field-input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 0 13px;
+  color: var(--field-input-color, #111);
+  font-size: 15px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--field-border-color, rgb(17 17 17 / 25%));
+  outline: none;
+  transition: border-color 200ms ease;
+}
+
+.field-input:focus { border-color: var(--field-focus-color, #111); }
+.field-input::placeholder { color: var(--field-placeholder-color, rgb(17 17 17 / 28%)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
